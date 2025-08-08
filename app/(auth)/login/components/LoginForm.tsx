@@ -41,7 +41,8 @@ export default function LoginForm() {
     ) => {
 try {
   const res = await login(values);
-  toast.success('User Logged in!')
+  toast.success('User Logged in!');
+  router.push('/recipes');
 } catch (error) {
   toast.error('Something went wrong...');
   console.log(error);

@@ -1,10 +1,12 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 
 import {useAuthStore} from '../store/auth'
 
 export default function HeaderAuth() {
+  const router = useRouter();
   const { logout, user } = useAuthStore();
   return (
     <header className="bg-green-900 text-white shadow-md">
@@ -39,7 +41,10 @@ export default function HeaderAuth() {
         
           <li>
             <button
-              onClick={logout}
+              onClick={(e) => {
+                logout();
+                router.push('/');
+              }}
               className="bg-red-600 hover:bg-red-700 transition-colors px-4 py-2 rounded-md text-white font-semibold"
               type="button"
             >
