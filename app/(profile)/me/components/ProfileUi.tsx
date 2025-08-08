@@ -16,8 +16,8 @@ export default function UserProfilePage() {
     setLoading(true);
     setError(null);
     try {
-      const data = await fetchRecipesByAuthor(user?.id);
-      setRecipes(data)
+      // const data = await fetchRecipesByAuthor(user?.id);
+      // setRecipes(data);
     } catch (err) {
       setError("Failed to load recipes");
     } finally {
